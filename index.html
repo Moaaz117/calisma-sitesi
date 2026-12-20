@@ -3,248 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TÜBİTAK proje programı</title>
-<meta name="claude:search" content="Bir lise psikoloji projesi için 20 Aralık – 4 Ocak arası günlük çalışma programı. Görevler zaman çizelgesi üzerinde çubuklarla gösterilir, her görevin sorumlusu, işaretlenebilir adımları ve hangi kaynaktan çalışılacağı linkleriyle yer alır. Okuma listesi, raporun hangi bölümünde kullanılacağını söyler. Gantt şeması ve kontrol listesi gibi.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Haftalık çalışma programı</title>
+<meta name="claude:search" content="Bir lise öğrencisi için haftalık ders ve çalışma programı: Bilgisayar Bilim Olimpiyatı hazırlığı ve TEKNOFEST Liseler Arası İHA yarışması için çalışma saatleri. Haftanın günleri renkli bloklarla gösterilir, altında aylık konu planı, yarışma takvimi ve çalışılacak kaynakların linkleri vardır. Ders programı, çizelge.">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#fff,#211e1b);--line:light-dark(#cbc6be,#3a3530);--mute:light-dark(#5e5850,#a8a097);--brick:light-dark(#c8371e,#ef6a4f);--soft:light-dark(#f3d9d2,#3b211b)}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#fff,#211e1b);--line:light-dark(#cbc6be,#3a3530);--mute:light-dark(#5e5850,#a8a097);--ol:light-dark(#c8371e,#ef6a4f);--tf:light-dark(#1d4f91,#6aa6ef);--tb:light-dark(#7a7268,#8f877d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px;font-weight:800}
 p{margin:0 0 12px;max-width:68ch}
-a{color:var(--brick);font-weight:600;text-underline-offset:3px}
-a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;border-top:6px solid var(--ink);padding-top:20px}
+a{color:var(--ol);font-weight:600;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--ol);outline-offset:2px}
+.top{border-top:6px solid var(--ink);padding-top:18px}
 .lead{color:var(--mute);font-size:17px}
-.count{text-align:right}
-.count b{display:block;font-size:clamp(56px,9vw,104px);line-height:.9;font-weight:800;color:var(--brick)}
-.count span{color:var(--mute)}
-.nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
-.nav a{color:var(--ink)}
-/* Gantt */
-.gantt{background:var(--panel);border:1px solid var(--line);margin-top:24px}
-.g-head,.g-row{display:grid;grid-template-columns:minmax(150px,30%) minmax(0,1fr)}
-.g-head{border-bottom:2px solid var(--ink);font-size:13px;color:var(--mute)}
-.g-head .lab{padding:10px 14px;font-weight:700;color:var(--ink)}
-.days{display:grid;grid-template-columns:repeat(16,minmax(0,1fr))}
-.days div{text-align:center;padding:10px 0 8px;border-left:1px solid var(--line);line-height:1.15}
-.days div.we{background:light-dark(#f4f2ee,#1b1916)}
-.days div.today{background:var(--brick);color:#fff;font-weight:700}
-.g-row{border-bottom:1px solid var(--line)}
-.g-row:last-child{border-bottom:0}
-.g-row .lab{padding:10px 14px;font-size:15px;font-weight:600;line-height:1.3}
-.g-row .lab small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.track{position:relative;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/16 - 1px),var(--line) calc(100%/16 - 1px) calc(100%/16))}
-.bar{position:absolute;top:50%;height:22px;transform:translateY(-50%);background:var(--ink);border-radius:2px}
-.bar.d{background:var(--brick)}
-.bar.risk{background:repeating-linear-gradient(135deg,var(--brick) 0 6px,var(--soft) 6px 12px)}
-.flag{position:absolute;top:8px;bottom:8px;width:3px;background:var(--brick)}
-.key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
-.key i{display:inline-block;width:18px;height:10px;margin-right:6px;vertical-align:middle;background:var(--ink)}
-.key i.d{background:var(--brick)}.key i.risk{background:repeating-linear-gradient(135deg,var(--brick) 0 4px,var(--soft) 4px 8px)}
-/* tasks */
-.tasks{display:grid;gap:14px;margin-top:20px}
-.task{background:var(--panel);border:1px solid var(--line);display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:0}
-.task>div{padding:16px 18px}
-.when{border-right:1px solid var(--line)}
-.when b{display:block;font-size:22px;line-height:1.1;font-weight:800}
-.when span{font-size:13px;color:var(--mute)}
-.who{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;padding:2px 8px;border:1.5px solid var(--ink)}
-.who.d{border-color:var(--brick);color:var(--brick)}
-.task h3{margin:0 0 8px;font-size:19px;line-height:1.2}
-.task ul{list-style:none;margin:0;padding:0}
-.task li{margin:0 0 6px}
-.task label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:28px}
-.task input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brick);flex:none}
-.task label:has(input:checked) span{text-decoration:line-through;color:var(--mute)}
-.src{border-left:1px dashed var(--line);background:light-dark(#faf9f7,#1c1a17)}
-.src h4{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:700}
-.src li{font-size:15px;line-height:1.4;margin-bottom:8px}
-.src li em{display:block;font-style:normal;color:var(--mute);font-size:13px}
-.warn{border-left:6px solid var(--brick);background:var(--panel);padding:14px 18px;margin-top:20px}
-.warn b{color:var(--brick)}
-/* reading table */
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:var(--panel);margin-top:20px;border-top:2px solid var(--ink)}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
-th{font-size:13px;color:var(--mute);font-weight:700}
-td.n{font-weight:700;width:36px;color:var(--brick)}
-.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
-.file{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
-.file b{display:block;font-size:17px}
-.file code{font-size:13px;color:var(--mute)}
-.prog{font-size:13px;color:var(--mute);margin-top:6px}
-foot,.foot{color:var(--mute);font-size:13px}
-@media(max-width:760px){
- .top{grid-template-columns:1fr}.count{text-align:left}
- .task{grid-template-columns:1fr}.when{border-right:0;border-bottom:1px solid var(--line)}.src{border-left:0;border-top:1px dashed var(--line)}
- .g-head,.g-row{grid-template-columns:110px minmax(0,1fr)}
- .g-row .lab{font-size:13px;padding:8px}.g-row .lab small{display:none}
- .days div{font-size:11px}.days div small{display:none}
-}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin:14px 0 0}
+.key i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:20px}
+.day{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-height:200px}
+.day h3{margin:0;padding:10px 12px;font-size:16px;border-bottom:2px solid var(--ink)}
+.blocks{padding:8px;display:flex;flex-direction:column;gap:8px;flex:1}
+.b{color:#fff;padding:10px;border-radius:2px;line-height:1.3}
+.b b{display:block;font-size:13px;opacity:.9;font-weight:600}
+.b span{display:block;font-weight:700;font-size:15px}
+.b small{display:block;font-size:13px;opacity:.9;margin-top:4px}
+.ol{background:var(--ol)}.tf{background:var(--tf)}.tb{background:var(--tb)}
+:root:not([data-theme=light]) .b{color:light-dark(#fff,#111)}
+.rest{color:var(--mute);font-size:14px;padding:10px}
+.total{margin-top:12px;font-size:15px;color:var(--mute)}
+.total b{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.plan{background:var(--panel);border:1px solid var(--line)}
+.plan h3{margin:0;padding:14px 18px;font-size:19px;color:#fff}
+.row{display:grid;grid-template-columns:90px minmax(0,1fr);border-top:1px solid var(--line)}
+.row>div{padding:12px 18px}
+.row .m{font-weight:800;border-right:1px solid var(--line)}
+.row p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.row strong{font-size:16px}
+.date{display:inline-block;font-size:13px;font-weight:700;padding:1px 7px;margin-left:6px;border:1.5px solid currentColor}
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.src a{display:block;background:var(--panel);border:1px solid var(--line);padding:14px 16px;text-decoration:none;color:var(--ink)}
+.src a b{display:block;color:var(--ol)}
+.src a span{font-size:14px;color:var(--mute);font-weight:400}
+.src a.t b{color:var(--tf)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.week{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.day{min-height:0}.two{grid-template-columns:1fr}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
 <section class="band"><div class="wrap">
   <div class="top">
-    <div>
-      <h1>Başarısız Olursam Ne Olur?<br>Teslime kadar çalışma programı</h1>
-      <p class="lead">TÜBİTAK 2204-A Psikoloji projesi. Son teslim 4 Ocak 2027, saat 17.30. Her görevin altında ne yapılacağı, kimin yapacağı ve nereden çalışılacağı yazıyor. İşaretlediğin adımlar bu cihazda hatırlanır.</p>
-    </div>
-    <div class="count"><b id="left">15</b><span id="leftTxt">gün kaldı</span></div>
+    <h1>Haftalık çalışma programı</h1>
+    <p class="lead">Bilgisayar Bilim Olimpiyatı ve TEKNOFEST Liseler Arası İHA için haftada yaklaşık 10,5 saat. Hafta içi akşamlar ve hafta sonu.</p>
+    <div class="key"><span><i class="ol"></i>Bilgisayar Olimpiyatı</span><span><i class="tf"></i>TEKNOFEST İHA</span><span><i class="tb"></i>TÜBİTAK 2204 rapor (4 Ocak'a kadar)</span></div>
   </div>
-  <div class="nav scroll"><a href="#takvim">Takvim</a><a href="#gorevler">Görevler</a><a href="#okuma">Okuma listesi</a><a href="#dosyalar">Dosyalar</a></div>
-
-  <div class="gantt" id="takvim">
-    <div class="g-head"><div class="lab">Görev</div><div class="days" id="days"></div></div>
-    <div id="rows"></div>
-  </div>
-  <div class="key"><span><i></i>Öğrenciler</span><span><i class="d"></i>Danışman öğretmen</span><span><i class="risk"></i>MEB iznine bağlı</span></div>
+  <div class="week" id="week"></div>
+  <p class="total" id="total"></p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <div class="warn"><b>En kritik nokta MEB izni.</b> Lise öğrencilerinden veri toplamak için izin gerekiyor. Başvuru 21 Aralık Pazartesi yapılmalı. İzin 4 Ocak'a kadar çıkmazsa danışman, TÜBİTAK il koordinatörlüğüne raporun izin beklenirken nasıl teslim edileceğini sormalı. Yetişkin verisi izin beklemeden bugün toplanmaya başlayabilir.</div>
+  <h2>Ay ay ne çalışılacak</h2>
+  <div class="two">
+    <div class="plan"><h3 class="ol">Bilgisayar Olimpiyatı</h3><div id="olPlan"></div></div>
+    <div class="plan"><h3 class="tf">TEKNOFEST Liseler Arası İHA</h3><div id="tfPlan"></div></div>
+  </div>
+  <p class="note">2027 tarihleri henüz açıklanmadı. Tarihler 2026 takvimine göre tahmindir: 2026'da olimpiyat birinci aşama sınavı 16 Mayıs'taydı, İHA finalleri Eylül'deydi. Resmî duyuru çıkınca güncelleyin.</p>
 </div></section>
 
-<section class="band" id="gorevler" style="padding-top:0"><div class="wrap">
-  <h2>Görevler</h2>
-  <p class="lead">Sıra önemli: her görev bir öncekinin bitmesini bekleyebilir. Okuma ve Jamovi işleri izin beklenirken yapılır.</p>
-  <div class="tasks" id="tasks"></div>
-</div></section>
-
-<section class="band" id="okuma" style="padding-top:0"><div class="wrap">
-  <h2>Okuma listesi</h2>
-  <p class="lead">Önce 1–4'ü okuyun; raporun Giriş bölümünün omurgası bunlar. Her kaynağı okurken "bu çalışma ne buldu, bizim projeye nasıl bağlanıyor?" sorusuna bir cümlelik cevap yazın. Jüri en çok bunu sorar.</p>
-  <div class="scroll"><table class="stack" id="reads">
-    <thead><tr><th>#</th><th>Kaynak</th><th>Ne buldu</th><th>Raporda nerede</th></tr></thead>
-    <tbody></tbody>
-  </table></div>
-  <p class="foot" style="margin-top:12px">Bazı makalelerin tam metni ücretli olabilir. O zaman özetini (abstract) okumak yeterli; künyeyi kaynakçaya aynen yazın.</p>
-</div></section>
-
-<section class="band" id="dosyalar" style="padding-top:0"><div class="wrap">
-  <h2>Elinizdeki dosyalar</h2>
-  <p class="lead">Bunlar öğretmeninizin bilgisayarında, proje klasöründe duruyor.</p>
-  <div class="files" id="files"></div>
-  <p class="foot" style="margin-top:24px">Yayımlanmış bulgular kaynakların özetlerinden aktarılmıştır. Lench ve ark. (2019) çalışmasında sıklık tahmin hatasının yönü özette belirtilmediği için "daha az doğru" ifadesi kullanılmıştır.</p>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Nereden çalışılacak</h2>
+  <div class="src" id="src"></div>
 </div></section>
 
 <script>
 {
-const START=new Date(2026,11,20); // 20 Aralık 2026 Pazar
-const N=16, DAY=864e5;
-const gun=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const now=new Date(); const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const ti=Math.round((today-START)/DAY);
-
-// kalan gün
-const dl=new Date(2027,0,4); const left=Math.round((dl-today)/DAY);
-document.getElementById('left').textContent=left>0?left:(left===0?'Bugün':'Bitti');
-document.getElementById('leftTxt').textContent=left>0?'gün kaldı':(left===0?'saat 17.30\'a kadar':'teslim tarihi geçti');
-
-// gün başlıkları
-document.getElementById('days').innerHTML=Array.from({length:N},(_,i)=>{
-  const d=new Date(START.getTime()+i*DAY), w=d.getDay();
-  return `<div class="${w===0||w===6?'we':''} ${i===ti?'today':''}">${d.getDate()}<br><small>${gun[w]}</small></div>`}).join('');
-
-// görevler: s=başlangıç günü (20 Ara=0), e=bitiş (dahil)
-const T=[
- {id:'meb',s:1,e:2,c:'d',t:'MEB izin başvurusu',who:'Danışman',
-  w:'21–22 Ara',wd:'Pazartesi–Salı',
-  steps:['Ek-4\'teki sarı yerleri (okul adı, il/ilçe) doldur','Lise formunun PDF çıktısını al (Formlar ⋮ → Yazdır → PDF)','Ek-1 Taahhütname, Ek-2 Gönüllü Katılım, Ek-3 Veli Onam formlarını MEB şablonundan hazırla','Etik kurul belgesi gerekiyor mu, il/ilçe AR-GE birimine sor','arastirmaizinleri.meb.gov.tr üzerinden başvur'],
-  src:[['MEB Araştırma İzinleri sistemi','https://arastirmaizinleri.meb.gov.tr','Başvuru ve Ek-1, Ek-2, Ek-3 şablonları burada'],['Ek4_Arastirma_Proje_Bilgileri.docx','','Proje klasöründe, hazır']]},
- {id:'yet',s:1,e:9,c:'',t:'Yetişkin formunu dağıtma',who:'Öğrenciler',
-  w:'21–29 Ara',wd:'izin beklemeden',
-  steps:['Form linkini okul mezunlarına, öğretmenlere ve ailelere gönder','Gelenlerden linki 2–3 tanıdığına iletmesini iste','Her akşam yanıt sayısını kontrol et; hedef en az 120 kişi','"İstediğim sonucu alamadım" diyenler 64\'ün altında kalırsa daha çok paylaş'],
-  src:[['Yetişkin Deneyim Formu','https://docs.google.com/forms/d/e/1FAIpQLSeefjiQjZjuVGFZ6VekAvedQAEy85ntlblvdspux-08f24jNA/viewform','Paylaşılacak link'],['Yanıtlar sekmesi','https://docs.google.com/forms/d/1R3tFQdhrK5WAesO1DCbMlwKbPgakFNZp-8xggzOVj60/edit#responses','Sayıyı buradan takip et']]},
- {id:'oku',s:1,e:5,c:'',t:'Kaynakları okuma',who:'Öğrenciler',
-  w:'21–25 Ara',wd:'izin beklenirken',
-  steps:['Okuma listesindeki 1–4. kaynakları oku','Her biri için bir cümlelik "ne buldu" notu yaz','5–8. kaynakları paylaşarak oku (her öğrenci iki tane)','Giriş bölümünü bu notlarla kendi cümlelerinle yeniden yaz'],
-  src:[['Okuma listesi','#okuma','Bu sayfanın aşağısında'],['TUBITAK_2204A_Proje_Raporu.docx','','Giriş bölümü taslağı']]},
- {id:'jam',s:3,e:5,c:'',t:'Jamovi\'yi öğrenme',who:'Öğrenciler',
-  w:'23–25 Ara',wd:'2–3 akşam',
-  steps:['Jamovi\'yi indir ve kur (ücretsiz)','Form yanıtlarını Google E-Tablolar\'a aktar, CSV olarak indir','Yetişkin verisiyle ortalama ve standart sapma hesapla','Tekrarlı ölçümler ANOVA\'yı dene (1 gün → 1 yıl mutsuzluk)'],
-  src:[['jamovi indir','https://www.jamovi.org/download.html','Windows sürümü'],['jamovi kullanım kılavuzu','https://www.jamovi.org/user-manual.html','Veri açma, analiz menüsü'],['learning statistics with jamovi (Navarro & Foxcroft)','https://www.learnstatswithjamovi.com','t testi ve ANOVA bölümleri']]},
- {id:'uzm',s:2,e:4,c:'d',t:'Uzman görüşü ve ön deneme',who:'Danışman',
-  w:'22–24 Ara',wd:'',
-  steps:['Rehber öğretmene ve bir psikolojik danışmana lise formunu göster','Önerilerini not al (MEB onayından sonra form değiştirilemez, değişiklik varsa başvurudan önce yap)','Velisi izin veren 3–5 öğrenciyle formu dene, süreyi ölç'],
-  src:[['Lise Öğrencisi Formu','https://docs.google.com/forms/d/e/1FAIpQLSdbV8svUuU_4CMdtOnAGRakkGf9hgw1uUm0JdVD1tRxkvQfYg/viewform','Deneme için']]},
- {id:'veli',s:6,e:9,c:'risk',t:'Veli onamları ve lise uygulaması',who:'Öğrenciler + danışman',
-  w:'İzin çıkınca',wd:'tahmini 26–29 Ara',
-  steps:['Ek-2 ve Ek-3 formlarını öğrencilere dağıt, imzalı olarak topla','Okul idaresiyle ders saatlerini belirle','Uygulamadan önce 5 dakikalık açıklamayı yap (gönüllülük, anonimlik)','Lab\'da veya karekodla formu doldurt; hedef en az 200 öğrenci'],
-  src:[['Lise Öğrencisi Formu','https://docs.google.com/forms/d/e/1FAIpQLSdbV8svUuU_4CMdtOnAGRakkGf9hgw1uUm0JdVD1tRxkvQfYg/viewform','Karekodu Formlar → Gönder → bağlantıdan oluştur'],['Ek4, "Veri Toplama Süreçleri"','','Uygulamada söylenecekler orada yazıyor']]},
- {id:'ana',s:10,e:12,c:'',t:'Analiz ve tematik kodlama',who:'Öğrenciler',
-  w:'30 Ara – 1 Oca',wd:'',
-  steps:['Onay vermeyen, yarım bırakan, dikkat sorusunu yanlış yapanları çıkar','Rapordaki Tablo 3–7\'yi Jamovi sonuçlarıyla doldur','Şekil 1 grafiğini çiz (öğrenci tahmini ve yetişkin deneyimi)','İki kişi korku zincirlerini ayrı ayrı etiketlesin, uyum yüzdesini hesapla','Tablo 8–10\'u temalarla doldur'],
-  src:[['TUBITAK_2204A_Proje_Raporu.docx','','Bulgular bölümündeki boş tablolar'],['Braun ve Clarke (2006)','https://doi.org/10.1191/1478088706qp063oa','Tematik analizin 6 adımı']]},
- {id:'yaz',s:12,e:14,c:'',t:'Rapor ve bilgi kartı',who:'Öğrenciler',
-  w:'1–3 Oca',wd:'',
-  steps:['Bulgular, Sonuç ve Tartışma, Öneriler bölümlerini yaz','Özet\'e en önemli 2–3 sonucu ekle','"Gelecekten Notlar" bilgi kartını hazırla (tek sayfa)','Yapay Zekâ Kullanım Beyanı\'nı kendi cümlelerinle doldur','Tüm metni sesli oku, sana ait olmayan cümleleri değiştir'],
-  src:[['TÜBİTAK 2204-A çağrı sayfası','https://tubitak.gov.tr/tr/yarismalar/2204-lise-ogrencileri-arastirma-projeleri-yarismasi','Güncel şablon ve kurallar']]},
- {id:'son',s:14,e:15,c:'d',t:'Son kontrol ve teslim',who:'Danışman',
-  w:'3–4 Oca',wd:'Pazartesi 17.30\'a kadar',
-  steps:['En fazla 20 sayfa, Times New Roman 12, 2,5 cm kenar boşluğu','Kaynakçadaki her künyeyi doi linkinden kontrol et','MEB izin belgesini ek olarak hazırla','Başvuruyu son güne bırakma: 4 Ocak öğleden önce yükle'],
-  src:[['TÜBİTAK BİDEB e-başvuru','https://e-bideb.tubitak.gov.tr','Proje buradan yüklenir']]},
+const W=[
+ ['Pazartesi',[['ol','19.00–20.30','Olimpiyat: konu','Ayın konusunu öğren',1.5]]],
+ ['Salı',[['tf','19.00–20.30','İHA: teknik','Kural kitapçığı, elektronik, yazılım',1.5]]],
+ ['Çarşamba',[['ol','19.00–20.30','Olimpiyat: soru','Pazartesi konusundan 15–20 soru',1.5]]],
+ ['Perşembe',[['tb','19.00–20.00','2204 formların raporu','4 Ocak\'tan sonra İHA saati olur',1]]],
+ ['Cuma',[]],
+ ['Cumartesi',[['ol','10.00–12.30','Olimpiyat: deneme','Geçmiş yıl sorusu, süre tutarak',2.5]]],
+ ['Pazar',[['tf','14.00–16.30','İHA: takım çalışması','Rapor, tasarım, yapım',2.5]]],
 ];
+document.getElementById('week').innerHTML=W.map(([d,bs])=>`<div class="day"><h3>${d}</h3><div class="blocks">${bs.length?bs.map(b=>`<div class="b ${b[0]}"><b>${esc(b[1])}</b><span>${esc(b[2])}</span><small>${esc(b[3])}</small></div>`).join(''):'<div class="rest">Dinlenme</div>'}</div></div>`).join('');
+const sum=k=>W.flatMap(w=>w[1]).filter(b=>b[0]===k).reduce((a,b)=>a+b[4],0);
+const f=n=>n.toLocaleString('tr-TR');
+document.getElementById('total').innerHTML=`Haftada <b>${f(sum('ol'))} saat</b> olimpiyat, <b>${f(sum('tf'))} saat</b> İHA, <b>${f(sum('tb'))} saat</b> rapor. 4 Ocak'tan sonra İHA ${f(sum('tf')+sum('tb'))} saate çıkar.`;
 
-// Gantt satırları
-const pct=n=>n/N*100;
-document.getElementById('rows').innerHTML=T.map(x=>`<div class="g-row"><div class="lab">${esc(x.t)}<small>${esc(x.who)}</small></div><div class="track">${ti>=0&&ti<N?`<div class="flag" style="left:calc(${pct(ti)}% + ${100/N/2}% - 1px)"></div>`:''}<div class="bar ${x.c}" style="left:${pct(x.s)+.6}%;width:${pct(x.e-x.s+1)-1.2}%"></div></div></div>`).join('')
- + `<div class="g-row"><div class="lab">Son teslim<small>4 Ocak, 17.30</small></div><div class="track"><div class="bar d" style="left:${pct(15)+2}%;width:${pct(1)-4}%"></div></div></div>`;
-
-// işaretler (bu cihazda)
-let done={}; try{done=JSON.parse(localStorage.getItem('tb-done')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('tb-done',JSON.stringify(done))}catch(e){}};
-
-document.getElementById('tasks').innerHTML=T.map(x=>{
-  const k=x.steps.map((s,i)=>`${x.id}-${i}`);
-  const n=k.filter(i=>done[i]).length;
-  return `<article class="task"><div class="when"><b>${esc(x.w)}</b><span>${esc(x.wd)}</span><br><span class="who ${x.c==='d'?'d':''}">${esc(x.who)}</span><div class="prog" id="p-${x.id}">${n} / ${x.steps.length} adım</div></div>
-  <div><h3>${esc(x.t)}</h3><ul>${x.steps.map((s,i)=>`<li><label><input type="checkbox" id="${x.id}-${i}" ${done[x.id+'-'+i]?'checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ul></div>
-  <div class="src"><h4>Nereden çalışılacak</h4><ul>${x.src.map(([a,u,d])=>`<li>${u?`<a href="${esc(u)}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(a)}</a>`:`<b>${esc(a)}</b>`}<em>${esc(d)}</em></li>`).join('')}</ul></div></article>`}).join('');
-
-document.getElementById('tasks').addEventListener('change',e=>{
-  const id=e.target.id; if(!id) return; done[id]=e.target.checked; save();
-  const t=T.find(x=>id.startsWith(x.id+'-'));
-  document.getElementById('p-'+t.id).textContent=t.steps.filter((s,i)=>done[t.id+'-'+i]).length+' / '+t.steps.length+' adım';
-});
-
-// okuma listesi
-const R=[
- ['Wilson ve Gilbert (2005). Affective forecasting: Knowing what to want.','https://sites.lifesci.ucla.edu/psych-sanlab/wp-content/uploads/sites/31/2016/03/Wilson-Gilbert-2005-CDPsychSci.pdf','İnsanlar kötü olayların etkisini hem şiddet hem süre olarak abartır (etki yanlılığı). Kısa, 4 sayfa, en önce bunu okuyun.','Giriş: duygusal tahmin'],
- ['Liseye giriş sınavı çalışması (Psychological Science, Çin, 2019)','https://jps.ecnu.edu.cn/EN/Y2019/V42/I1/56','240 ortaokul öğrencisi deneme sınavının sonucunun duygularını ne kadar etkileyeceğini abartmış. "Çalışırsam başarırım" diyenler başarısızlığı daha da kötü tahmin etmiş. Size en yakın çalışma.','Giriş + Tartışma'],
- ['Lench ve ark. (2019). When and why people misestimate future feelings.','https://escholarship.org/content/qt58c5867b/qt58c5867b.pdf?t=q9zb6n','643 öğrenci, vize notları. Üzüntünün şiddeti oldukça doğru tahmin edilmiş; olayı ne sıklıkla düşünme ve ruh hâli tahminleri daha az doğru.','Giriş: "Ne sıklıkla düşünürsün?" sorusunun gerekçesi'],
- ['Ayton, Pott ve Elwakili (2007). Affective forecasting: Why can\'t people predict their emotions?','https://api.philpapers.org/rec/AYTAFW','Sürücü sınavında kalanlar hayal kırıklıklarının olduğundan uzun süreceğini sanmış. Daha önce kalmış olmak bile tahmini düzeltmemiş.','Giriş + Tartışma'],
- ['Finkenauer ve ark. (2007). Temporal influences on forecasting accuracy.','https://boa.unimib.it/handle/10281/10052','Duyguların geçeceğini doğru tahmin etmişler ama ne kadar hızlı geçeceğini küçümsemişler. 1 gün / 1 ay / 6 ay / 1 yıl sorularınızın dayanağı.','Yöntem + Tartışma'],
- ['Bonanno (2004). Loss, trauma, and human resilience.','https://doi.org/10.1037/0003-066X.59.1.20','Zor olaylardan sonra çoğu insan uzun süre çökmez, hayatına devam eder; bu istisna değil, en sık sonuçtur.','Giriş: toparlanma'],
- ['Tedeschi ve Calhoun (2004). Posttraumatic growth.','https://doi.org/10.1207/s15327965pli1501_01','Bazı insanlar zorluktan sonra hayata bakışlarında olumlu değişim yaşar. Rapordaki künyeyi bununla düzeltin: 15(1), 1–18.','Giriş: toparlanma'],
- ['OECD (2017). PISA 2015 Results Vol. III: Students\' well-being.','https://doi.org/10.1787/9789264273856-en','Türkiye\'de öğrencilerin sınav kaygısı OECD ortalamasının üzerinde.','Giriş: ilk paragraf'],
- ['von der Embse ve ark. (2018). Test anxiety: A 30-year meta-analytic review.','https://doi.org/10.1016/j.jad.2017.11.048','238 çalışma: kaygı arttıkça sınav başarısı biraz düşüyor.','Giriş: ilk paragraf'],
- ['Kaya ve Yiğit (2024). YKS\'ye hazırlanan mezun öğrenciler.','https://dergipark.org.tr/tr/pub/deubefd/article/1493690','Kütüphanede YKS\'ye hazırlanan mezunlarda sınav kaygısı orta düzeyde. Türkçe ve yerli bir kaynak.','Giriş veya Tartışma'],
- ['Sınava yeniden hazırlanan adaylarda depresyon ve kaygı (DergiPark)','https://dergipark.org.tr/tr/download/article-file/3193241','Başarısız olup yeniden hazırlananlarda depresyon ve kaygı daha yüksek bildiriliyor. Her şey toparlanma yönünde gitmeyebilir.','Tartışma: sınırlılık'],
- ['Braun ve Clarke (2006). Using thematic analysis in psychology.','https://doi.org/10.1191/1478088706qp063oa','Açık uçlu cevapları temalara ayırmanın 6 adımı.','Yöntem: veri analizi'],
+const OL=[
+ ['Ocak','Mantık ve sayma','Mantık soruları, sayma kuralları, permütasyon ve kombinasyon. Başvurular genelde Ocak\'ta açılır.'],
+ ['Şubat','Sayılar ve olasılık','Bölünebilme, asal sayılar, mod alma, temel olasılık.'],
+ ['Mart','Algoritma düşüncesi','Akış şemaları, sıralama ve arama, döngüleri adım adım takip etme, graflar.'],
+ ['Nisan','Geçmiş yıl soruları','Her cumartesi bir yılın sınavı, süre tutarak. Yanlışları pazartesi tekrar et. Başvuru son tarihi genelde Nisan.'],
+ ['Mayıs','Tekrar ve sınav','İlk iki hafta zayıf konular, sonra sınav.<span class="date">tahmini Mayıs ortası</span>'],
 ];
-document.querySelector('#reads tbody').innerHTML=R.map((r,i)=>`<tr><td class="n">${i+1}</td><td><a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+document.getElementById('olPlan').innerHTML=OL.map(r=>`<div class="row"><div class="m">${r[0]}</div><div><strong>${r[1]}</strong><p>${r[2]}</p></div></div>`).join('');
 
-// dosyalar
-const F=[
- ['TÜBİTAK rapor taslağı','TUBITAK_2204A_Proje_Raporu.docx','Bulgular gelince doldurulacak, sarı yerler eksik'],
- ['MEB Ek-4','Ek4_Arastirma_Proje_Bilgileri.docx','Başvuruya hazır, okul adı ve il/ilçe eksik'],
- ['Formların yedekleri','Google Drive: "YEDEK - …"','Değişiklik öncesi hâller, dokunmayın'],
+const TF=[
+ ['Ocak','Takım ve başvuru','Takımı kur, danışman öğretmeni belirle, kural kitapçığını birlikte oku, teknofest.org\'dan başvur.'],
+ ['Şubat–Nisan','Proje Sunum Raporu','Görevi ve aracın tasarımını anlatan raporu yaz. 2026\'da sonuçlar Nisan sonunda açıklandı.'],
+ ['Mayıs–Haziran','Yapım ve görev videosu','Aracı yap, uçuş testleri, hazırlık ve görev videosunu çek.'],
+ ['Temmuz–Ağustos','Test ve düzeltme','Final görevlerini prova et, yedek parça hazırla.'],
+ ['Eylül','Final','Yarışma alanında uçuş.<span class="date">tahmini Eylül</span>'],
 ];
-document.getElementById('files').innerHTML=F.map(f=>`<div class="file"><b>${esc(f[0])}</b><code>${esc(f[1])}</code><p style="margin:6px 0 0;font-size:15px">${esc(f[2])}</p></div>`).join('');
+document.getElementById('tfPlan').innerHTML=TF.map(r=>`<div class="row"><div class="m">${r[0]}</div><div><strong>${r[1]}</strong><p>${r[2]}</p></div></div>`).join('');
 
-addEventListener('claude:export',e=>e.detail.setRows('#tasks',T.flatMap(x=>x.steps.map((s,i)=>({'Görev':x.t,'Ne zaman':x.w,'Sorumlu':x.who,'Adım':s,'Yapıldı':done[x.id+'-'+i]?'Evet':'Hayır','Kaynaklar':x.src.map(a=>a[0]+(a[1]?' ('+a[1]+')':'')).join('; ')})))));
+const S=[
+ ['','TÜBİTAK Bilim Olimpiyatları','https://bilimolimpiyatlari.tubitak.gov.tr','Başvuru, sınav tarihi, geçmiş yıl soruları ve cevap anahtarları'],
+ ['','USACO Guide','https://usaco.guide','Algoritma konuları sırayla, ücretsiz. İkinci aşama için de temel'],
+ ['','Khan Academy: Olasılık ve kombinatorik','https://tr.khanacademy.org/math/statistics-probability/counting-permutations-and-combinations','Sayma ve olasılık konuları, Türkçe'],
+ ['','learncpp.com','https://www.learncpp.com','C++ öğrenmek için. Birinci aşamayı geçince lazım olacak'],
+ ['t','TEKNOFEST yarışmalar sayfası','https://www.teknofest.org/tr/yarismalar/','Liseler Arası İHA başvurusu, kural kitapçığı ve duyurular'],
+ ['t','TÜBİTAK Liseler Arası İHA sayfası','https://tubitak.gov.tr/en/node/16704','Yarışmanın kısa tanımı ve sonuç duyuruları'],
+ ['t','ArduPilot belgeleri','https://ardupilot.org/copter/','Uçuş kartı kurulumu, kalibrasyon, otonom görev'],
+];
+document.getElementById('src').innerHTML=S.map(s=>`<a class="${s[0]}" href="${esc(s[2])}" target="_blank" rel="noopener"><b>${esc(s[1])}</b><span>${esc(s[3])}</span></a>`).join('');
 }
 </script>
 </body>
